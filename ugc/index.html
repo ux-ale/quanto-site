@@ -589,9 +589,6 @@
 
     <ol class="steps-list">
       <li data-es="Crea una cuenta nueva de <strong>Instagram</strong> y una nueva de <strong>TikTok</strong>.">Create a new <strong>Instagram</strong> account and a new <strong>TikTok</strong> account.</li>
-      <li><span data-es="Elige uno de estos nombres de usuario:">Pick from any of these handles below:</span>
-        <div class="chips" id="handles"></div>
-      </li>
       <li data-es="Usa una selfie real como foto de perfil.">Use a real selfie for the profile picture.</li>
       <li><span data-es="Usa este formato para el nombre de la cuenta:">Use this format for the account name:</span>
         <button class="copy-block" data-copy="(Name) – Budgeting tips💸" data-copy-es="(Nombre) – Budgeting tips💸">
@@ -830,21 +827,6 @@ quanto.app/download</span>
 <div class="toast" id="toast">Copied to clipboard</div>
 
 <script>
-/* ─── HANDLES (not translated) ─── */
-const HANDLES = [
-  "secret.ios.tips","secret.apple.tips",
-  "hidden.apple.features","iphone.hidden.tips","ios.secret.tips","ios.secret.features",
-  "apple.hidden.gems","apple.secret.tricks","secret.iphone.gems",
-  "iphone.secret.gems","ios.hidden.tricks","apple.hidden.tricks",
-  "hidden.ios.gems","iphone.gem.tips","ios.gem.tips","apple.gem.tips",
-  "hidden.phone.tips","secret.phone.tricks","iphone.trick.tips","ios.trick.tips",
-  "apple.trick.tips","ios.hidden.features","apple.hidden.features",
-  "iphone.secret.features","ios.secret.tricks"
-];
-
-document.getElementById('handles').innerHTML = HANDLES.map(h =>
-  `<button class="chip" data-copy="${h}">${h}</button>`).join('');
-
 /* ─── LANGUAGE (EN / ES) ─── */
 let currentLang = 'en';
 const LANG_KEY = 'ugc-lang';
