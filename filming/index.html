@@ -191,13 +191,29 @@
   .steps-list > li strong { color: var(--text-1); font-weight: 600; }
 
   /* ─── DO / AVOID GRID ─── */
+  /* breaks out wider than the 640px text column so 3–4 columns fit */
   .guide-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 16px;
-    margin-top: 4px;
+    margin-top: 8px;
+    width: min(1120px, 94vw);
+    margin-left: 50%;
+    transform: translateX(-50%);
   }
   .guide-grid:empty { display: none; }
+
+  @media (max-width: 1000px) {
+    .guide-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .guide-grid {
+      grid-template-columns: repeat(2, 1fr);
+      width: auto;
+      margin-left: 0;
+      transform: none;
+    }
+  }
 
   .guide-card {
     background: var(--sem-8);
