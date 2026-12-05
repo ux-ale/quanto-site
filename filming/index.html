@@ -263,6 +263,59 @@
     line-height: 1.6;
   }
 
+  /* ─── IDEAS (what to film) ─── */
+  .idea-sub-h {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 34px 0 14px;
+  }
+  #ideas > .idea-sub-h:first-child { margin-top: 8px; }
+  .idea-sub-h .name {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+  }
+  .idea-sub-h .hint {
+    font-size: 12.5px;
+    font-weight: 300;
+    color: var(--text-3);
+  }
+
+  .photo-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .photo-grid img {
+    width: calc(25% - 10.5px);
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+    background: #000;
+    border: 1px solid var(--border);
+  }
+
+  .bad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .bad-grid img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+    background: #000;
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .photo-grid img { width: calc(50% - 7px); }
+    .bad-grid { grid-template-columns: 1fr 1fr; }
+  }
+
   /* ─── CTA BUTTON ─── */
   .btn-wrap {
     display: inline-block;
@@ -395,6 +448,26 @@
     <div class="guide-grid" id="avoid-grid"></div>
   </div>
 
+  <hr>
+
+  <!-- ─── IDEAS: WHAT TO FILM ─── -->
+  <div class="section">
+    <div class="eyebrow">Ideas</div>
+    <h2>What to film</h2>
+    <p class="section-sub">Film premium, visually appealing products — things that look great on camera and stop the scroll. Here are ideas by category:</p>
+    <div id="ideas"></div>
+  </div>
+
+  <hr>
+
+  <!-- ─── WHAT NOT TO FILM ─── -->
+  <div class="section">
+    <div class="eyebrow">Avoid</div>
+    <h2>What not to film</h2>
+    <p class="section-sub">Skip supermarket and grocery products. Cluttered shelves and everyday packaging look cheap and don't grab attention.</p>
+    <div class="bad-grid" id="bad-ideas"></div>
+  </div>
+
   <footer>
     Quanto &copy; 2025
   </footer>
@@ -454,6 +527,41 @@ function renderGuide(items, kind, elId) {
 
 renderGuide(DO, 'do', 'do-grid');
 renderGuide(AVOID, 'avoid', 'avoid-grid');
+
+/* ─────────────────────────────────────────────────────────────
+   IDEAS — what to film, grouped by category.
+   Images live in filming/assets/ideas/ (idea-NN.jpg, bad-NN.jpg).
+   ───────────────────────────────────────────────────────────── */
+const IDEAS = [
+  { name: 'Electronics', hint: 'Apple products work best', imgs: [1, 2, 3, 4, 5, 6, 7] },
+  { name: 'Designer bags', hint: '', imgs: [10, 11] },
+  { name: 'Jewelry', hint: '', imgs: [12] },
+  { name: 'Restaurant food', hint: 'well presented', imgs: [13, 14, 15, 16, 17, 18, 19] },
+  { name: 'Gadgets', hint: '', imgs: [20, 21, 22, 23, 24, 25, 26] },
+  { name: 'Clothing', hint: '', imgs: [27, 28, 29, 30] },
+  { name: 'Lifestyle & hobbies', hint: '', imgs: [8, 9] },
+];
+const BAD_IDEAS = [1, 2, 3];
+
+const pad = n => String(n).padStart(2, '0');
+
+(function () {
+  const host = document.getElementById('ideas');
+  if (host) {
+    host.innerHTML = IDEAS.map(c => `
+      <div class="idea-sub-h">
+        <span class="name">${c.name}</span>
+        ${c.hint ? `<span class="hint">(${c.hint})</span>` : ''}
+      </div>
+      <div class="photo-grid">
+        ${c.imgs.map(i => `<img src="assets/ideas/idea-${pad(i)}.jpg" alt="" loading="lazy">`).join('')}
+      </div>`).join('');
+  }
+  const bad = document.getElementById('bad-ideas');
+  if (bad) {
+    bad.innerHTML = BAD_IDEAS.map(i => `<img src="assets/ideas/bad-${pad(i)}.jpg" alt="" loading="lazy">`).join('');
+  }
+})();
 </script>
 
 </body>
