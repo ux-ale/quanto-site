@@ -87,13 +87,16 @@
 
   /* ─── LAYOUT ─── */
   .wrap {
-    max-width: 640px;
+    max-width: min(1120px, 94vw);
     margin: 0 auto;
     padding: 0 28px;
     position: relative;
     min-height: 100vh;
     background: transparent;
   }
+
+  /* text blocks stay readable width, anchored to the left column edge */
+  .section-sub, .steps-list { max-width: 600px; }
 
   /* ─── DIVIDER ─── */
   hr {
@@ -135,6 +138,7 @@
   /* ─── VIDEO ─── */
   .video-frame {
     width: 100%;
+    max-width: 580px;
     margin: 0 0 8px;
     border-radius: 16px;
     overflow: hidden;
@@ -190,15 +194,11 @@
   .steps-list > li strong { color: var(--text-1); font-weight: 600; }
 
   /* ─── DO / AVOID GRID ─── */
-  /* breaks out wider than the 640px text column so 3–4 columns fit */
   .guide-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     margin-top: 8px;
-    width: min(1120px, 94vw);
-    margin-left: 50%;
-    transform: translateX(-50%);
   }
   .guide-grid:empty { display: none; }
 
@@ -206,12 +206,7 @@
     .guide-grid { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 700px) {
-    .guide-grid {
-      grid-template-columns: repeat(2, 1fr);
-      width: auto;
-      margin-left: 0;
-      transform: none;
-    }
+    .guide-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   .guide-card {
@@ -285,7 +280,7 @@
 
   .photo-grid { display: flex; flex-wrap: wrap; gap: 14px; }
   .photo-grid img {
-    width: calc(25% - 10.5px);
+    width: 150px;
     aspect-ratio: 9 / 16;
     object-fit: cover;
     border-radius: 14px;
@@ -299,6 +294,7 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
     margin-top: 8px;
+    max-width: 760px;
   }
   .bad-grid img {
     width: 100%;
