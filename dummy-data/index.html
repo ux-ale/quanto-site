@@ -250,6 +250,8 @@
     h1 { font-size: 26px; }
     .subtitle { font-size: 14px; }
     .date-value { font-size: 17px; }
+    /* three languages have to fit across a phone */
+    .seg button { padding: 9px 14px; font-size: 13px; }
   }
 </style>
 </head>
@@ -266,6 +268,7 @@
   <div class="seg" id="lang">
     <button data-lang="en" class="on" type="button">English</button>
     <button data-lang="es" type="button">Español</button>
+    <button data-lang="pt" type="button">Português</button>
   </div>
 
   <label class="date-field">
@@ -308,34 +311,67 @@ const REUSED_MONTH_SCALE = 0.96;
 const MONTH_NAMES = {
   en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
   es: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+  pt: ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
 };
 
-const ES = {
-  account: { 'Main account': 'Cuenta principal' },
-  category: {
-    'Housing': 'Vivienda',
-    'Food': 'Comida',
-    'Groceries': 'Supermercado',
-    'Utilities': 'Servicios',
-    'Transportation': 'Transporte',
-    'Shopping': 'Compras',
-    'Clothes': 'Ropa',
-    'Going out': 'Salir',
-    'Entertainment': 'Entretenimiento',
-    'Subscription': 'Suscripción',
-    'Extras': 'Extras',
-    'Salary': 'Salario',
+// Category names must match the app's own category list in each language, or
+// the import creates duplicates. Amazon, PS5, Robinhood and FTI Delta are brand
+// names and stay as they are.
+const LOCALES = {
+  en: null, // the template is already English
+  es: {
+    account: { 'Main account': 'Cuenta principal' },
+    category: {
+      'Housing': 'Vivienda',
+      'Food': 'Comida',
+      'Groceries': 'Supermercado',
+      'Utilities': 'Servicios',
+      'Transportation': 'Transporte',
+      'Shopping': 'Compras',
+      'Clothes': 'Ropa',
+      'Going out': 'Salir',
+      'Entertainment': 'Entretenimiento',
+      'Subscription': 'Suscripción',
+      'Extras': 'Extras',
+      'Salary': 'Salario',
+    },
+    name: {
+      'Dewa': 'Luz y agua',
+      'Du': 'Internet',
+      'PS Game': 'Juego de PS5',
+      'Wrapping paper': 'Papel de regalo',
+      'Haircut': 'Peluquería',
+      'Car wash': 'Lavado de coche',
+      'Washing machine': 'Lavadora',
+      'Laundry duvets': 'Lavado de edredones',
+    },
   },
-  name: {
-    'Dewa': 'Luz y agua',
-    'Du': 'Internet',
-    'PS Game': 'Juego de PS5',
-    'Wrapping paper': 'Papel de regalo',
-    'Haircut': 'Peluquería',
-    'Car wash': 'Lavado de coche',
-    'Washing machine': 'Lavadora',
-    'Laundry duvets': 'Lavado de edredones',
-    // Amazon, PS5, Robinhood, FTI Delta are brand names and stay the same
+  pt: {
+    account: { 'Main account': 'Conta principal' },
+    category: {
+      'Housing': 'Habitação',
+      'Food': 'Alimentação',
+      'Groceries': 'Supermercado',
+      'Utilities': 'Serviços',
+      'Transportation': 'Transporte',
+      'Shopping': 'Compras',
+      'Clothes': 'Roupas',
+      'Going out': 'Saídas',
+      'Entertainment': 'Entretenimento',
+      'Subscription': 'Assinatura',
+      'Extras': 'Extras',
+      'Salary': 'Salário',
+    },
+    name: {
+      'Dewa': 'Luz e água',
+      'Du': 'Internet',
+      'PS Game': 'Jogo de PS5',
+      'Wrapping paper': 'Papel de presente',
+      'Haircut': 'Corte de cabelo',
+      'Car wash': 'Lavagem do carro',
+      'Washing machine': 'Máquina de lavar',
+      'Laundry duvets': 'Lavagem de edredons',
+    },
   },
 };
 
@@ -436,10 +472,9 @@ function generate(endY, endM, endD) {
 }
 
 function toCsv(rows) {
-  const t = s => s;
-  const account = lang === 'es' ? s => ES.account[s] ?? s : t;
-  const category = lang === 'es' ? s => ES.category[s] ?? s : t;
-  const name = lang === 'es' ? s => ES.name[s] ?? s : t;
+  const loc = LOCALES[lang];
+  const tr = field => loc ? (s => loc[field][s] ?? s) : (s => s);
+  const account = tr('account'), category = tr('category'), name = tr('name');
 
   const lines = [template.header.join(',')];
   for (const r of rows) {
