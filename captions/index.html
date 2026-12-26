@@ -274,6 +274,12 @@
     .caption { font-size: 17px; }
     .card { padding: 22px 18px; }
   }
+
+  /* three languages need the padding back on the narrowest phones,
+     or the control overruns the page */
+  @media (max-width: 400px) {
+    .seg button { padding: 9px 13px; font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -289,6 +295,7 @@
   <div class="seg" id="lang">
     <button data-lang="en" class="on" type="button">English</button>
     <button data-lang="es" type="button">Español</button>
+    <button data-lang="pt" type="button">Português</button>
   </div>
 
   <div class="card" id="card">
@@ -383,6 +390,40 @@ const COPY = {
       "#presupuesto #dinero #gastos #trucosiphone",
       "#ahorrardinero #finanzas #iphone #consejosfinancieros",
       "#dinero #finanzaspersonales #presupuesto #iphone"
+    ]
+  },
+  pt: {
+    captions: [
+      "Como eu não sabia que isso EXISTIA no iPhone 😭",
+      "Por que ninguém FALA dessa função do iPhone?",
+      "Por que ninguém USA esse atalho do iPhone? 🤯",
+      "99% dos usuários de iPhone não sabem que isso EXISTE 🤯",
+      "Queria ter descoberto esse truque do iPhone ANTES 🤯",
+      "Esse truque do iPhone me economizou MUITO tempo",
+      "🤯 não acredito que só descobri isso AGORA",
+      "Por que ninguém me disse que isso existia?! 🤯",
+      "Eu realmente NÃO ACREDITO que isso funciona 🤯",
+      "Fico com raiva de ninguém ter me contado ANTES",
+      "Por que NINGUÉM fala dessa função??",
+      "NÃO PODE SER que o iPhone fazia isso esse tempo todo 😭",
+      "Se eu soubesse disso antes....😭",
+      "A solução para todos os meus problemas"
+    ],
+    hashtags: [
+      "#dinheiro #iphone #orcamento #gastos",
+      "#orcamento #gastos #financas #iphone",
+      "#orcamento #economizar #dicasiphone #dinheiro",
+      "#gastos #dicasfinanceiras #dinheiro #iphone",
+      "#economizardinheiro #dinheiro #orcamento #iphone",
+      "#gastos #dicasfinanceiras #financaspessoais #iphone",
+      "#orcamento #controledegastos #iphone #gastos",
+      "#financas #orcamento #gastos #iphone",
+      "#dicasfinanceiras #economizardinheiro #iphone #orcamento",
+      "#economizar #gastos #dinheiro #iphone",
+      "#controledegastos #gastos #iphone #orcamento",
+      "#orcamento #dinheiro #gastos #dicasiphone",
+      "#economizardinheiro #financas #iphone #dicasfinanceiras",
+      "#dinheiro #financaspessoais #orcamento #iphone"
     ]
   }
 };
