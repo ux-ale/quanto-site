@@ -250,8 +250,10 @@
     h1 { font-size: 26px; }
     .subtitle { font-size: 14px; }
     .date-value { font-size: 17px; }
-    /* three languages have to fit across a phone */
-    .seg button { padding: 9px 14px; font-size: 13px; }
+    /* four languages across a phone: each sized to its own word, the
+       leftover width shared out, so "Português" is never clipped */
+    .seg { display: flex; width: 100%; }
+    .seg button { flex: 1 1 auto; padding: 9px 6px; font-size: 12.5px; }
   }
 </style>
 </head>
@@ -269,6 +271,7 @@
     <button data-lang="en" class="on" type="button">English</button>
     <button data-lang="es" type="button">Español</button>
     <button data-lang="pt" type="button">Português</button>
+    <button data-lang="it" type="button">Italiano</button>
   </div>
 
   <label class="date-field">
@@ -312,6 +315,7 @@ const MONTH_NAMES = {
   en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
   es: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
   pt: ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
+  it: ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'],
 };
 
 // Category names must match the app's own category list in each language, or
@@ -371,6 +375,33 @@ const LOCALES = {
       'Car wash': 'Lavagem do carro',
       'Washing machine': 'Máquina de lavar',
       'Laundry duvets': 'Lavagem de edredons',
+    },
+  },
+  it: {
+    account: { 'Main account': 'Conto principale' },
+    category: {
+      'Housing': 'Casa',
+      'Food': 'Cibo',
+      'Groceries': 'Spesa',
+      'Utilities': 'Utenze',
+      'Transportation': 'Trasporti',
+      'Shopping': 'Shopping',
+      'Clothes': 'Abbigliamento',
+      'Going out': 'Uscite',
+      'Entertainment': 'Intrattenimento',
+      'Subscription': 'Abbonamento',
+      'Extras': 'Extra', // singular in the app's Italian list
+      'Salary': 'Stipendio',
+    },
+    name: {
+      'Dewa': 'Luce e acqua',
+      'Du': 'Internet',
+      'PS Game': 'Gioco PS5',
+      'Wrapping paper': 'Carta da regalo',
+      'Haircut': 'Taglio di capelli',
+      'Car wash': 'Autolavaggio',
+      'Washing machine': 'Lavatrice',
+      'Laundry duvets': 'Lavaggio piumoni',
     },
   },
 };
