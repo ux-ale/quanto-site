@@ -512,17 +512,17 @@
    entry here. Each: { src, caption, type? }  type: 'img' (default) | 'video'
    ───────────────────────────────────────────────────────────── */
 const DO = [
-  { src: 'assets/frame-08.jpg', caption: 'Start filming with 1–2 seconds of the item you’re about to track in frame.' },
-  { src: 'assets/frame-09.jpg', caption: 'Bring the phone into the shot, already unlocked — no unlocking on camera.' },
-  { src: 'assets/frame-10.jpg', caption: 'Turn the phone around and double tap the back to trigger the shortcut.' },
-  { src: 'assets/frame-11.jpg', caption: 'Bring the phone back to the front — screen clean, glare-free and centered.' },
-  { src: 'assets/do-amount.jpg', caption: 'Enter the amount — the price of the item you’re recording.' },
-  { src: 'assets/do-category.jpg', caption: 'Select the category that matches the item.' },
-  { src: 'assets/do-description.jpg', caption: 'Write the name of the item or a short description, then tap Done.' },
-  { src: 'assets/frame-12.jpg', caption: 'Swipe up to unlock the phone and reveal the app.' },
-  { src: 'assets/frame-13.jpg', caption: 'You land on the Activity page with a full, clean-looking chart.' },
-  { src: 'assets/frame-14.jpg', caption: 'Tap through a few different screens to show more of the app.' },
-  { src: 'assets/frame-15.jpg', caption: 'Keep exploring other pages and filters so viewers see what Quanto can do.' },
+  { src: 'assets/frame-08.jpg', title: 'Show the item', caption: 'Start filming with 1–2 seconds of the item you’re about to track in frame.' },
+  { src: 'assets/frame-09.jpg', title: 'Bring phone in', caption: 'Bring the phone into the shot, already unlocked — no unlocking on camera.' },
+  { src: 'assets/frame-10.jpg', title: 'Double tap', caption: 'Turn the phone around and double tap the back to trigger the shortcut.' },
+  { src: 'assets/frame-11.jpg', title: 'Flip to front', caption: 'Bring the phone back to the front — screen clean, glare-free and centered.' },
+  { src: 'assets/do-amount.jpg', title: 'Enter amount', caption: 'Enter the amount — the price of the item you’re recording.' },
+  { src: 'assets/do-category.jpg', title: 'Pick category', caption: 'Select the category that matches the item.' },
+  { src: 'assets/do-description.jpg', title: 'Add description', caption: 'Write the name of the item or a short description, then tap Done.' },
+  { src: 'assets/frame-12.jpg', title: 'Swipe up', caption: 'Swipe up to unlock the phone and reveal the app.' },
+  { src: 'assets/frame-13.jpg', title: 'Activity page', caption: 'You land on the Activity page with a full, clean-looking chart.' },
+  { src: 'assets/frame-14.jpg', title: 'Explore screens', caption: 'Tap through a few different screens to show more of the app.' },
+  { src: 'assets/frame-15.jpg', title: 'Show filters', caption: 'Keep exploring other pages and filters so viewers see what Quanto can do.' },
 ];
 
 const AVOID = [
@@ -553,7 +553,7 @@ function renderGuide(items, kind, elId) {
         <div class="media">${media}</div>
         <div class="body">
           ${kind === 'do'
-            ? `<div class="step-title">Step ${idx + 1}</div>`
+            ? `<div class="step-title">${idx + 1} – ${it.title}</div>`
             : `<span class="badge ${kind}">${iconFor(kind)} ${label}</span>`}
           <div class="caption">${it.caption || ''}</div>
         </div>
