@@ -250,6 +250,14 @@
   .badge.do  { color: var(--good); background: rgba(12,187,161,0.12); border: 1px solid rgba(12,187,161,0.30); }
   .badge.avoid { color: var(--bad); background: rgba(255,107,107,0.12); border: 1px solid rgba(255,107,107,0.30); }
 
+  .step-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+    margin-bottom: 6px;
+  }
+
   .guide-card .caption {
     font-size: 13.5px;
     font-weight: 300;
@@ -504,11 +512,14 @@
    entry here. Each: { src, caption, type? }  type: 'img' (default) | 'video'
    ───────────────────────────────────────────────────────────── */
 const DO = [
-  { src: 'assets/frame-08.jpg', caption: 'Start with 1–2 seconds of the item you’re about to track in frame.' },
-  { src: 'assets/frame-09.jpg', caption: 'Bring the phone into the shot already unlocked — no unlocking on camera.' },
+  { src: 'assets/frame-08.jpg', caption: 'Start filming with 1–2 seconds of the item you’re about to track in frame.' },
+  { src: 'assets/frame-09.jpg', caption: 'Bring the phone into the shot, already unlocked — no unlocking on camera.' },
   { src: 'assets/frame-10.jpg', caption: 'Turn the phone around and double tap the back to trigger the shortcut.' },
-  { src: 'assets/frame-11.jpg', caption: 'Flip back to the front — screen clean, glare-free and perfectly centered, so everything reads clearly.' },
-  { src: 'assets/frame-12.jpg', caption: 'Unlock the phone to reveal the app.' },
+  { src: 'assets/frame-11.jpg', caption: 'Bring the phone back to the front — screen clean, glare-free and centered.' },
+  { src: 'assets/do-amount.jpg', caption: 'Enter the amount — the price of the item you’re recording.' },
+  { src: 'assets/do-category.jpg', caption: 'Select the category that matches the item.' },
+  { src: 'assets/do-description.jpg', caption: 'Write the name of the item or a short description, then tap Done.' },
+  { src: 'assets/frame-12.jpg', caption: 'Swipe up to unlock the phone and reveal the app.' },
   { src: 'assets/frame-13.jpg', caption: 'You land on the Activity page with a full, clean-looking chart.' },
   { src: 'assets/frame-14.jpg', caption: 'Tap through a few different screens to show more of the app.' },
   { src: 'assets/frame-15.jpg', caption: 'Keep exploring other pages and filters so viewers see what Quanto can do.' },
@@ -533,7 +544,7 @@ function iconFor(kind) {
 function renderGuide(items, kind, elId) {
   const grid = document.getElementById(elId);
   if (!grid) return;
-  grid.innerHTML = items.map(it => {
+  grid.innerHTML = items.map((it, idx) => {
     const media = (it.type === 'video')
       ? `<video src="${it.src}" muted loop autoplay playsinline></video>`
       : `<img src="${it.src}" alt="">`;
@@ -541,7 +552,9 @@ function renderGuide(items, kind, elId) {
     return `<div class="guide-card">
         <div class="media">${media}</div>
         <div class="body">
-          <span class="badge ${kind}">${iconFor(kind)} ${label}</span>
+          ${kind === 'do'
+            ? `<div class="step-title">Step ${idx + 1}</div>`
+            : `<span class="badge ${kind}">${iconFor(kind)} ${label}</span>`}
           <div class="caption">${it.caption || ''}</div>
         </div>
       </div>`;
